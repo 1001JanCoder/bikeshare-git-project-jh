@@ -1,3 +1,14 @@
+"""
+US Bikeshare Data Explorer.
+
+Interactive command-line program that loads bike share trip data for
+Chicago, New York City or Washington, filters it by month and day of
+the week, and prints descriptive statistics about travel times,
+stations, trip durations and users.
+
+Usage:
+    python bikeshare.py
+"""
 import time
 import pandas as pd
 import numpy as np

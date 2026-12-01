@@ -2,7 +2,9 @@
 
 ## Description
 
-**US Bikeshare Data Explorer** is an interactive Python command-line program that analyzes bike share usage data from three major US cities: **Chicago**, **New York City** and **Washington**.
+**US Bikeshare Data Explorer** is an interactive Python command-line program that loads bike share trip data for Chicago, New York City or Washington, filters it by month and day of
+the week, and prints descriptive statistics about travel times,
+stations, trip durations and users.
 
 You choose a city and can filter the data by **month** and **day of the week**. The program then computes and shows descriptive statistics about how people use the bike share system:
 
