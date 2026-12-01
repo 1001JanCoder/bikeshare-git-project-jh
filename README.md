@@ -51,6 +51,18 @@ Which month? January, February, March, April, May, June or all?
 Which day? Monday, Tuesday, ... Sunday or all?
 > all
 ```
+"### Code overview
+
+| Function | Purpose |
+|---|---|
+| `get_filters()` | Asks the user for city, month and day |
+| `load_data(city, month, day)` | Loads the city CSV and applies the filters |
+| `time_stats(df)` | Most frequent month, day and start hour |
+| `station_stats(df)` | Most popular start/end stations and trip |
+| `trip_duration_stats(df)` | Total and mean travel time |
+| `user_stats(df)` | User type, gender and birth year statistics |
+| `main()` | Runs the analysis loop until the user quits |
+"
 
 ### Troubleshooting
 
