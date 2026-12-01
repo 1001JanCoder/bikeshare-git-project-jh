@@ -15,6 +15,19 @@ def print_separator():
     print('-' * SEPARATOR_WIDTH)
 
 
+MONTHS = ['january', 'february', 'march', 'april', 'may', 'june']
+DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
+
+
+def ask_choice(prompt, options):
+    """Asks until the user enters one of the given options and returns it in lower case."""
+    while True:
+        answer = input(prompt).strip().lower()
+        if answer in options:
+            return answer
+        print('Sorry, "{}" is not a valid choice. Please try again.'.format(answer))
+
+
 def get_filters():
     """
     Asks user to specify a city, month, and day to analyze.
@@ -25,13 +38,17 @@ def get_filters():
         (str) day - name of the day of week to filter by, or "all" to apply no day filter
     """
     print('Hello! Let\'s explore some US bikeshare data!')
-    # get user input for city (chicago, new york city, washington). HINT: Use a while loop to handle invalid inputs
-
+       # get user input for city (chicago, new york city, washington). HINT: Use a while loop to handle invalid inputs
+    city = ask_choice('Would you like to see data for Chicago, New York City, or Washington?\n',
+                      list(CITY_DATA))
 
     # get user input for month (all, january, february, ... , june)
-
+    month = ask_choice('Which month? January, February, March, April, May, June or all?\n',
+                       MONTHS + ['all'])
 
     # get user input for day of week (all, monday, tuesday, ... sunday)
+    day = ask_choice('Which day? Monday, Tuesday, ... Sunday or all?\n',
+                     DAYS + ['all'])
 
 
     print('-'*40)
