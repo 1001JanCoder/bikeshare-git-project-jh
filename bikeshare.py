@@ -86,12 +86,13 @@ def time_stats(df):
     start_time = time.time()
 
     # display the most common month
-
+    print('Most common month:', MONTHS[df['month'].mode()[0] - 1].title())
 
     # display the most common day of week
-
+    print('Most common day of week:', df['day_of_week'].mode()[0].title())
 
     # display the most common start hour
+    print('Most common start hour:', df['Start Time'].dt.hour.mode()[0])
 
 
     print("\nThis took %s seconds." % (time.time() - start_time))
@@ -105,13 +106,14 @@ def station_stats(df):
     start_time = time.time()
 
     # display most commonly used start station
-
+    print('Most common start station:', df['Start Station'].mode()[0])
 
     # display most commonly used end station
-
+    print('Most common end station:', df['End Station'].mode()[0])
 
     # display most frequent combination of start station and end station trip
-
+    trip = (df['Start Station'] + ' -> ' + df['End Station']).mode()[0]
+    print('Most common trip:', trip)
 
     print("\nThis took %s seconds." % (time.time() - start_time))
     print('-'*40)
@@ -124,10 +126,10 @@ def trip_duration_stats(df):
     start_time = time.time()
 
     # display total travel time
-
+    print('Total travel time (hours):', round(df['Trip Duration'].sum() / 3600, 1))
 
     # display mean travel time
-
+    print('Mean travel time (minutes):', round(df['Trip Duration'].mean() / 60, 1))
 
     print("\nThis took %s seconds." % (time.time() - start_time))
     print('-'*40)
@@ -140,13 +142,17 @@ def user_stats(df):
     start_time = time.time()
 
     # Display counts of user types
-
+    print(df['User Type'].value_counts().to_string(), '\n')
 
     # Display counts of gender
-
+    if 'Gender' in df:
+        print(df['Gender'].value_counts().to_string(), '\n')
 
     # Display earliest, most recent, and most common year of birth
-
+    if 'Birth Year' in df:
+        print('Earliest birth year:', int(df['Birth Year'].min()))
+        print('Most recent birth year:', int(df['Birth Year'].max()))
+        print('Most common birth year:', int(df['Birth Year'].mode()[0]))
 
     print("\nThis took %s seconds." % (time.time() - start_time))
     print('-'*40)
